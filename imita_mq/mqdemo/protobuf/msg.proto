@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package xzqmq;
+
+//交换机类型：直接交换  广播交换  主题交换
+enum ExchangeType
+{
+  UNKNOWTYPE = 0;
+  DIRECT = 1;
+  FANOUT = 2;
+  TOPIC = 3 
+};
+
+enum StorageMode{
+  UNKNOWMODE = 0;
+  UNDURABLE = 1;
+  DURABLE = 2
+};
+
+//消息的基础属性
+message BasicPropertise{
+  string id = 1;
+  StorageMode storage_mode = 2;
+  string routing_key = 3;
+}
+
+message Message
+{
+  //有效载荷包括属性和消息内容
+  message Payload
+  {
+    BasicPropertise propertise = 1;
+    string body = 2;
+  }
+  Payload payload = 1;  //真正持久化的只有这一个字段
+  uint32 offset = 2;  //这两个字段用于记录消息在持久化文件中的位置和长度 
+  uint32 length = 3;  //以便于在加载时可以在指定位置读取指定长度的数据获取到消息
+  string valid = 4;
+}
+
+
